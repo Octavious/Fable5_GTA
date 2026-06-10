@@ -1,0 +1,222 @@
+#menu {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(125, 249, 255, 0.13), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 110%, rgba(226, 109, 60, 0.12), transparent 60%),
+    linear-gradient(180deg, #0a0d13 0%, #0c0f16 55%, #11141d 100%);
+  overflow-y: auto;
+}
+
+.menu-content {
+  width: min(1060px, 94vw);
+  padding: 48px 0 40px;
+  text-align: center;
+}
+
+.game-title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+.game-title span {
+  color: var(--accent);
+  text-shadow: 0 0 32px var(--accent-dim), 0 0 90px rgba(125, 249, 255, 0.25);
+}
+
+.game-tagline {
+  margin: 12px 0 30px;
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: #98a4b5;
+  text-transform: uppercase;
+}
+
+.menu-error {
+  white-space: pre-line;
+  background: rgba(190, 40, 40, 0.18);
+  border: 1px solid rgba(230, 80, 80, 0.5);
+  border-radius: 10px;
+  color: #ff9d93;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  text-align: left;
+}
+.menu-error.fade { animation: err-in 0.25s ease; }
+@keyframes err-in {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.map-cards {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.map-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-glass);
+  border-radius: 14px;
+  padding: 12px 12px 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  color: inherit;
+  font-family: inherit;
+}
+.map-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--accent-dim);
+  box-shadow: 0 10px 36px rgba(125, 249, 255, 0.12);
+}
+.map-card canvas {
+  border-radius: 8px;
+  display: block;
+}
+.map-card-title {
+  margin-top: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.map-card-sub {
+  font-size: 13px;
+  color: #8d99aa;
+  margin-top: 2px;
+}
+
+.menu-panels {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-glass);
+  border-radius: 14px;
+  padding: 18px 24px;
+  min-width: 290px;
+  text-align: left;
+}
+.panel h3 {
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+.panel .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 9px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.panel select {
+  background: #11151d;
+  color: #e8ecf2;
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 5px 10px;
+}
+.panel .hint {
+  color: #8d99aa;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.panel .btn { width: 100%; margin-top: 8px; }
+
+/* ---- OSM import panel ---- */
+#osm-query {
+  width: 100%;
+  background: #11151d;
+  color: #e8ecf2;
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 8px 12px;
+  margin-bottom: 4px;
+}
+#osm-query:focus {
+  outline: none;
+  border-color: var(--accent-dim);
+}
+#osm-status { font-size: 14px; margin-top: 8px; min-height: 18px; }
+#osm-status.osm-err { color: #ff9d93; }
+#osm-status.osm-ok { color: #6fe89a; }
+#osm-status.osm-progress { color: var(--accent); }
+#osm-status.osm-progress:not(:empty)::after {
+  content: '…';
+  animation: loader-pulse 1s infinite;
+}
+#osm-result { margin-top: 10px; text-align: center; }
+#osm-result canvas {
+  border-radius: 8px;
+  border: 1px solid var(--border-glass);
+}
+.osm-actions { display: flex; gap: 8px; }
+.osm-actions .btn { flex: 1; }
+
+.controls-hint {
+  color: #76828f;
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+}
+.controls-hint b { color: #cdd6e2; }
+
+/* ---- map guide ---- */
+.guide-cols {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 28px;
+  text-align: left;
+}
+@media (max-width: 820px) { .guide-cols { grid-template-columns: 1fr; } }
+
+#map-guide pre {
+  background: #0b0e14;
+  border: 1px solid var(--border-glass);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+#guide-tiles {
+  border-collapse: collapse;
+  font-size: 14px;
+  width: 100%;
+}
+#guide-tiles td, #guide-tiles th {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 5px 8px;
+  text-align: left;
+}
+#guide-paste {
+  width: 100%;
+  height: 220px;
+  background: #0b0e14;
+  color: #cfe3e8;
+  border: 1px solid var(--border-glass);
+  border-radius: 8px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  padding: 10px;
+  resize: vertical;
+}
+#guide-result { margin-top: 10px; font-size: 14px; }
+#guide-result .ok { color: #6fe89a; }
+#guide-result .err { color: #ff9d93; margin: 3px 0; }
+#map-guide p { font-size: 15px; line-height: 1.45; }

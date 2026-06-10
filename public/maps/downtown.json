@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Downtown",
+  "preset": "goldenHour",
+  "grid": [
+    "+------+------+------+",
+    "|BBBBBB|BbBBbB|BBbBBB|",
+    "|BBbBBB|BBBBBB|bBBBBb|",
+    "|BBBBbB|BbBBBB|BBBBbB|",
+    "|bBBBBB|BBBBbB|BbBBBB|",
+    "+--S---+------+------+",
+    "|bbBBbb|PPPPPP|BBbbBB|",
+    "|bBBBBb|PPPPPP|BbBBbB|",
+    "|bBBBBb|PPPPPP|bBBBBb|",
+    "|bbBBbb|PPPPPP|BBbbBB|",
+    "+------+------+------+",
+    "|bb..bb|TTbbTT|..bb..|",
+    "|b.bb.b|TbbbbT|.bbbb.|",
+    "|b.bb.b|TbbbbT|.bbbb.|",
+    "|bb..bb|TTbbTT|..bb..|",
+    "+------+------+------+"
+  ]
+}

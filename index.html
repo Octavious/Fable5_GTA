@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FABLE CITY — Drive. Destroy. Dominate.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ====== MAIN MENU ====== -->
+  <div id="menu" class="screen">
+    <div class="menu-bg-glow"></div>
+    <div class="menu-content">
+      <h1 class="game-title"><span>FABLE</span> CITY</h1>
+      <p class="game-tagline">Pick a district. Drive. Cause beautiful mayhem.</p>
+
+      <div id="map-cards" class="map-cards"></div>
+
+      <div class="menu-panels">
+        <div class="panel">
+          <h3>⚙ Settings</h3>
+          <label class="row">Quality
+            <select id="opt-quality">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <label class="row">Time of day
+            <select id="opt-preset">
+              <option value="goldenHour" selected>Golden Hour</option>
+              <option value="noon">Noon</option>
+              <option value="dusk">Dusk</option>
+              <option value="night">Night</option>
+            </select>
+          </label>
+          <label class="row">Traffic
+            <select id="opt-traffic">
+              <option value="12">Light</option>
+              <option value="25" selected>Normal</option>
+              <option value="40">Heavy</option>
+            </select>
+          </label>
+          <label class="row">Pedestrians
+            <select id="opt-peds">
+              <option value="30">Few</option>
+              <option value="80" selected>Normal</option>
+              <option value="140">Crowded</option>
+            </select>
+          </label>
+        </div>
+        <div class="panel">
+          <h3>📂 Custom Map</h3>
+          <p class="hint">Bring your own city as a <code>.json</code> grid file.</p>
+          <input type="file" id="map-file" accept=".json,application/json" hidden>
+          <button id="btn-load-map" class="btn">Load map file…</button>
+          <button id="btn-map-guide" class="btn btn-ghost">Map format guide</button>
+        </div>
+        <div class="panel">
+          <h3>🌍 Import from OpenStreetMap</h3>
+          <p class="hint">Type a real place — its streets become a district.</p>
+          <input type="text" id="osm-query" placeholder="e.g. Downtown Dubai" spellcheck="false">
+          <label class="row">Area
+            <select id="osm-size">
+              <option value="28">Small (~0.7 km)</option>
+              <option value="40" selected>Medium (~1 km)</option>
+              <option value="56">Large (~1.3 km)</option>
+            </select>
+          </label>
+          <button id="btn-osm-import" class="btn">Import</button>
+          <div id="osm-status"></div>
+          <div id="osm-result" class="hidden">
+            <canvas id="osm-thumb" width="180" height="120"></canvas>
+            <div class="osm-actions">
+              <button id="btn-osm-play" class="btn">Play it</button>
+              <button id="btn-osm-save" class="btn btn-ghost">Save .json</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-hint">
+        <b>W/A/S/D</b> drive · <b>Space</b> handbrake · <b>Shift</b> nitro ·
+        <b>F / LMB</b> machine gun · <b>G / RMB</b> missile ·
+        <b>C</b> camera · <b>R</b> respawn · <b>M</b> mute · <b>Esc</b> pause
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== MAP GUIDE ====== -->
+  <div id="map-guide" class="screen hidden">
+    <div class="modal">
+      <h2>Custom Map Format</h2>
+      <div class="guide-cols">
+        <div>
+          <p>A map is a JSON file describing a tile grid. Each character is one tile
+            (24&times;24&nbsp;m). All rows must have the same length and roads must connect.</p>
+          <pre id="guide-example"></pre>
+          <table id="guide-tiles"></table>
+        </div>
+        <div>
+          <h3>Live validator</h3>
+          <p class="hint">Paste your map JSON here to check it:</p>
+          <textarea id="guide-paste" spellcheck="false" placeholder='{ "name": "My Town", "grid": [ ... ] }'></textarea>
+          <div id="guide-result"></div>
+        </div>
+      </div>
+      <button id="btn-close-guide" class="btn">Close</button>
+    </div>
+  </div>
+
+  <!-- ====== HUD ====== -->
+  <div id="hud" class="hidden">
+    <div class="hud-tl">
+      <div class="hp-wrap"><div id="hp-bar"></div></div>
+      <div class="nitro-wrap"><div id="nitro-bar"></div></div>
+    </div>
+    <div class="hud-tr">
+      <canvas id="minimap" width="220" height="220"></canvas>
+      <div id="score-row"><span class="score-label">MAYHEM</span> <span id="score-val">0</span></div>
+      <div id="combo-flair" class="hidden"></div>
+    </div>
+    <div class="hud-bl">
+      <div id="speed-num">0</div><div class="speed-unit">km/h</div>
+    </div>
+    <div class="hud-br">
+      <div class="ammo-line">⛓ MG <div class="heat-wrap"><div id="heat-bar"></div></div></div>
+      <div class="ammo-line">🚀 <span id="missile-pips"></span></div>
+    </div>
+    <div id="crosshair"></div>
+    <div id="lock-diamond" class="hidden"></div>
+    <div id="toasts"></div>
+    <div id="popups"></div>
+    <div id="vignette-dmg"></div>
+    <div id="wrecked" class="hidden">
+      <h1>WRECKED</h1>
+      <p>Press <b>R</b> to respawn</p>
+    </div>
+  </div>
+
+  <!-- ====== PAUSE ====== -->
+  <div id="pause" class="screen hidden">
+    <div class="modal small">
+      <h2>PAUSED</h2>
+      <button id="btn-resume" class="btn">Resume</button>
+      <button id="btn-quit" class="btn btn-ghost">Back to menu</button>
+    </div>
+  </div>
+
+  <div id="loading" class="screen hidden"><div class="loader-text">BUILDING CITY…</div></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

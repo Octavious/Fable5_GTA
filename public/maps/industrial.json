@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "Dockside Industrial",
+  "preset": "dusk",
+  "grid": [
+    "+-------+-------+------+",
+    "|bbbb.bb|bb..bbb|....~~|",
+    "|bbbb.bb|bb..bbb|.bb.~~|",
+    "|.......|bbb.bbb|.bb.~~|",
+    "|bb.bbbb|....bbb|....~~|",
+    "+---S---+-------+------+",
+    "|BB.bbbb|TT.bbbb|.bb.~~|",
+    "|BB.bbbb|TT.bbbb|.bb.~~|",
+    "|.......|....bbb|....~~|",
+    "|bbbb.bb|bbb.bbb|.bbb~~|",
+    "|bbbb.bb|bbb.bbb|....~~|",
+    "+-------+-------+------+"
+  ]
+}
