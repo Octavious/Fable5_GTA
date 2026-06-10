@@ -219,6 +219,30 @@
   background: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 52%, rgba(190, 16, 16, 0.55) 100%);
 }
 
+/* ---- big map overlay ---- */
+#bigmap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(5, 7, 10, 0.7);
+  backdrop-filter: blur(4px);
+}
+#bigmap-canvas {
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  background: rgba(10, 12, 16, 0.9);
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.65);
+}
+.bigmap-hint {
+  font-size: 14px;
+  color: #98a4b5;
+  letter-spacing: 0.08em;
+}
+
 /* ---- wrecked ---- */
 #wrecked {
   position: absolute;

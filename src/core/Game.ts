@@ -167,8 +167,13 @@ export class Game {
       this.settings.save();
       this.hud.toast(m ? 'Muted' : 'Sound on');
     });
+    input.bindKey('Tab', () => {
+      if (this.running && !this.paused) this.hud.toggleBigMap();
+    });
     input.bindKey('Escape', () => {
-      if (this.running) this.setPaused(!this.paused);
+      if (!this.running) return;
+      if (!this.paused && this.hud.bigMapVisible) { this.hud.toggleBigMap(false); return; }
+      this.setPaused(!this.paused);
     });
 
     this.applyPreset();
@@ -406,6 +411,7 @@ export class Game {
     cancelAnimationFrame(this.rafId);
     this.hud.show(false);
     this.hud.showWrecked(false);
+    this.hud.toggleBigMap(false);
     this.audio.skid(0);
     this.audio.engine(0, 0, false);
     this.traffic.dispose();

@@ -35,6 +35,10 @@ export class HUD {
   private wreckedEl = document.getElementById('wrecked')!;
   private lockEl = document.getElementById('lock-diamond')!;
   private minimap = (document.getElementById('minimap') as HTMLCanvasElement).getContext('2d')!;
+  private bigmapRoot = document.getElementById('bigmap')!;
+  private bigmapCanvas = document.getElementById('bigmap-canvas') as HTMLCanvasElement;
+  private bigmapCtx = this.bigmapCanvas.getContext('2d')!;
+  private bigMapOpen = false;
 
   private vignetteLevel = 0;
   private displayScore = 0;
@@ -45,6 +49,15 @@ export class HUD {
 
   show(on: boolean): void {
     this.root.classList.toggle('hidden', !on);
+  }
+
+  get bigMapVisible(): boolean {
+    return this.bigMapOpen;
+  }
+
+  toggleBigMap(on = !this.bigMapOpen): void {
+    this.bigMapOpen = on;
+    this.bigmapRoot.classList.toggle('hidden', !on);
   }
 
   showWrecked(on: boolean): void {
@@ -141,6 +154,57 @@ export class HUD {
     }
 
     this.drawMinimap(s);
+    if (this.bigMapOpen) this.drawBigMap(s);
+  }
+
+  /** Fullscreen north-up city map with the player's car marked. */
+  private drawBigMap(s: HudSnapshot): void {
+    const size = Math.round(Math.min(window.innerWidth, window.innerHeight) * 0.82);
+    if (this.bigmapCanvas.width !== size) {
+      this.bigmapCanvas.width = size;
+      this.bigmapCanvas.height = size;
+    }
+    const ctx = this.bigmapCtx;
+    ctx.clearRect(0, 0, size, size);
+
+    // fit the whole map layer, preserving aspect
+    const mw = this.mapLayer.width, mh = this.mapLayer.height;
+    const fit = Math.min(size / mw, size / mh);
+    const ox = (size - mw * fit) / 2, oy = (size - mh * fit) / 2;
+    ctx.drawImage(this.mapLayer, ox, oy, mw * fit, mh * fit);
+
+    const ppm = (8 / TILE_SIZE) * fit; // map layer is 8 px per tile
+    const toX = (wx: number) => ox + (wx + (this.grid.map.cols / 2) * TILE_SIZE) * ppm;
+    const toY = (wz: number) => oy + (wz + (this.grid.map.rows / 2) * TILE_SIZE) * ppm;
+
+    for (const car of s.cars) {
+      ctx.fillStyle = car.state === 'dead' ? '#444' : car === s.locked ? '#ffd23a' : '#e04a3a';
+      ctx.fillRect(toX(car.phys.x) - 2.5, toY(car.phys.z) - 2.5, 5, 5);
+    }
+
+    // player: pulsing ring + heading arrow
+    const px = toX(s.playerX), py = toY(s.playerZ);
+    const pulse = 11 + Math.sin(performance.now() * 0.005) * 3;
+    ctx.strokeStyle = 'rgba(125,249,255,0.6)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(px, py, pulse, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(Math.PI - s.playerHeading); // same convention as the minimap, map stays north-up
+    ctx.fillStyle = '#7df9ff';
+    ctx.shadowColor = 'rgba(125,249,255,0.8)';
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.moveTo(0, -10);
+    ctx.lineTo(6.5, 8);
+    ctx.lineTo(0, 4.5);
+    ctx.lineTo(-6.5, 8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
   }
 
   private drawMinimap(s: HudSnapshot): void {
