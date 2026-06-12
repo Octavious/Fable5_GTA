@@ -1,7 +1,13 @@
+<a href="https://www.buymeacoffee.com/ArabicAI" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+
+**Related video:** [Watch the YouTube video](https://www.youtube.com/watch?v=18jSTSfxMWQ )
+
 # FABLE CITY — Drive. Destroy. Dominate.
 
-A GTA-style 3D open-city driving & mayhem game that runs entirely in the browser.
+A GTA-style 3D open-city driving & mayhem game that runs **entirely in the browser**.
 Everything is procedural — geometry, textures, and audio are generated in code; no assets are downloaded.
+
+Built with Vite + TypeScript and three.js. No game engine, no physics library — just custom arcade car physics and a hand-rolled rendering pipeline.
 
 ## Run it
 
@@ -10,7 +16,7 @@ npm install
 npm run dev      # http://localhost:5173
 ```
 
-Production build: `npm run build` → `dist/`, preview with `npm run preview`.
+Production build: `npm run build` → outputs to `dist/`, preview with `npm run preview`.
 
 > **Note:** `three` is pinned to **0.184.0** because `postprocessing@6.39.1` requires `three < 0.185`. Don't bump it casually.
 
@@ -24,6 +30,7 @@ Production build: `npm run build` → `dist/`, preview with `npm run preview`.
 | F / Left mouse | machine gun |
 | G / Right mouse | homing missile |
 | C | cycle camera (chase / far / hood / top / cinematic) |
+| Tab | fullscreen city map |
 | R | respawn when wrecked |
 | M | mute |
 | Esc | pause |
@@ -76,6 +83,27 @@ The **Map format guide** in the main menu has a live validator — paste your JS
 
 Tip: the OpenStreetMap importer's **Save .json** button gives you a real-world map file you can hand-edit with these same rules.
 
+## Project structure
+
+```
+src/
+  core/        game loop, input, settings, math
+  world/       procedural city: roads, buildings, props, textures, OSM import
+  entities/    car physics, factory, traffic AI, pedestrians, collisions
+  combat/      weapons, missiles, damage
+  render/      renderer, camera rig, post-processing, sky & lighting, shadows
+  fx/          particles, tracers, wrecks
+  audio/       procedural WebAudio engine
+  ui/          menu, HUD, map guide, OSM panel
+  styles/      DOM/CSS UI
+```
+
 ## Tech
 
-Vite 8 + TypeScript, three.js 0.184, pmndrs `postprocessing` + `n8ao`. Custom arcade car physics (no physics engine). Plain DOM/CSS UI.
+Vite + TypeScript, three.js 0.184, pmndrs `postprocessing` + `n8ao`. Custom arcade car physics (no physics engine). Plain DOM/CSS UI.
+
+## Support
+
+If you enjoy this project, consider supporting it:
+
+<a href="https://www.buymeacoffee.com/ArabicAI" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
